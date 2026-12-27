@@ -17,7 +17,7 @@
 \newtheorem{theorem}{Theorem}
 \title[Halfspaces at correlation one half]{Noise stability of halfspaces at correlation one half}
 \author{Shrish Premkrishna}
-\date{} % DATE
+\date{December 26, 2026}
 \thanks{Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}.}
 \begin{document}
 \begin{abstract}
@@ -43,8 +43,10 @@ and $0\le r\le1$,
 \[
                        S_r(f)\ge \frac{2}{\pi}\arcsin r.
 \]
-O'Donnell~\cite[\S5.5]{OD} also proposed this comparison after discussing
-the failure of comparison with majority in the same dimension.
+O'Donnell~\cite[\S5.5]{OD} calls this comparison a plausible replacement
+for the refuted comparison with majority in the same dimension.
+Kamath, Kumar and Manurangsi~\cite[Conjecture~1]{KKM} state it for unbiased
+halfspaces.
 At $r=1/2$ the right side is $1/3$.
 
 \begin{theorem}\label{thm}
@@ -76,7 +78,7 @@ Shmalo~\cite[Theorem~1.1]{Shmalo} proved the bound
 $(2/\pi)\sqrt\ep+C\ep^{3/5}$. The argument below starts with the
 flip identity of Peres~\cite[(2.5), (2.8)]{Peres} in its two-valued form
 \cite[Lemma~2.1]{Shmalo}. The three pair products used below also occur
-in Kalai's Fourier analysis of voting~\cite{Kalai},
+in Kalai's Fourier analysis of voting~\cite[Theorem~3.1]{Kalai},
 \cite[Theorem~2.56]{OD}. Here the three inputs have a zero letter.
 
 \emph{Idea of the proof.}
@@ -219,6 +221,12 @@ $0.334$. The latter is a type check.
 AI systems found the proof, wrote the Lean formalization and prepared
 this paper. Lean checked the formal proof. No person has checked the
 argument.
-% SEARCH
+
+\emph{Literature search.}
+On December 26, 2026, we searched arXiv, Crossref, OpenAlex, DataCite
+(including Zenodo records), Figshare, Hexagon, the AIRR.SCIENCE catalogue,
+GitHub and the web. We found no earlier proof of Theorem~\ref{thm} or of
+Gopi's conjecture at a fixed correlation strictly between $0$ and $1$.
+The search was not exhaustive.
 \input{bib}
 \end{document}
