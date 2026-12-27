@@ -1,0 +1,6 @@
+/build/
+/paper/*.aux
+/paper/*.fls
+/paper/*.log
+/paper/*.out
+/paper/*.fdb_latexmk

@@ -1,0 +1,224 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,hmargin=1.03in,vmargin=.86in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Noise stability of halfspaces at correlation one half},pdfauthor={Shrish Premkrishna}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\st}{S_{1/2}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Maj}{Maj}
+\newtheorem{theorem}{Theorem}
+\title[Halfspaces at correlation one half]{Noise stability of halfspaces at correlation one half}
+\author{Shrish Premkrishna}
+\date{} % DATE
+\thanks{Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}.}
+\begin{document}
+\begin{abstract}
+Flip each bit of a uniform point of the discrete cube independently with
+probability $1/4$. Every halfspace changes value with probability at most
+$1/3-(5/8)^n/12$. This proves Gopi's comparison with the Gaussian limit
+of majority at correlation $1/2$. The proof uses three coupled copies of
+the flipped part of the point and a sum of squares. It applies directly
+with any threshold and either fixed sign on ties.
+\end{abstract}
+\maketitle
+
+\section{The bound}
+
+For $X$ uniform on $\{-1,1\}^n$ and $f\colon\{-1,1\}^n\to\{-1,1\}$,
+write
+\[
+ \widehat f(A)=\E\Big[f(X)\prod_{i\in A} X_i\Big],\qquad
+ S_r(f)=\sum_{A\subseteq[n]}r^{\abs A}\widehat f(A)^2 .
+\]
+Gopi~\cite[Conjecture~3]{Gopi} conjectured that for every halfspace
+and $0\le r\le1$,
+\[
+                       S_r(f)\ge \frac{2}{\pi}\arcsin r.
+\]
+O'Donnell~\cite[\S5.5]{OD} also proposed this comparison after discussing
+the failure of comparison with majority in the same dimension.
+At $r=1/2$ the right side is $1/3$.
+
+\begin{theorem}\label{thm}
+Let $a\in\R^n$, $s\in\R$ and $b\in\{-1,1\}$. Let $f(x)$ be $1$ for
+$a\cdot x>s$, $-1$ for $a\cdot x<s$ and $b$ for $a\cdot x=s$. Then
+\begin{equation}\label{bound}
+           \st(f)\ \ge\ \frac13+\frac16\left(\frac58\right)^n.
+\end{equation}
+Equivalently, if $Y$ is obtained from $X$ by independent flips of
+probability $1/4$, then
+\[
+          \Pr[f(X)\ne f(Y)]\ \le\ \frac13-\frac1{12}\left(\frac58\right)^n.
+\]
+\end{theorem}
+
+\emph{The limiting value.}
+For odd $n$ let $\Maj_n(x)=\sgn(\sum_i x_i)$. The known limit
+$S_r(\Maj_n)\to(2/\pi)\arcsin r$ gives equality in the limit at $r=1/2$
+\cite[Proposition~5]{Gopi}, \cite[Theorems~2.45 and 5.18]{OD}.
+Thus no dimension-independent constant greater than $1/3$ is possible.
+The limit is used only for this observation.
+
+\emph{Background.}
+Benjamini, Kalai and Schramm~\cite[Theorem~1.8]{BKS} proved uniform
+noise stability for weighted majorities. At flip probability $\ep$,
+Peres~\cite[Theorem~1.1 and Remark~4]{Peres} gave an $O(\sqrt\ep)$
+bound and asked for the sharp leading constant.
+Shmalo~\cite[Theorem~1.1]{Shmalo} proved the bound
+$(2/\pi)\sqrt\ep+C\ep^{3/5}$. The argument below starts with the
+flip identity of Peres~\cite[(2.5), (2.8)]{Peres} in its two-valued form
+\cite[Lemma~2.1]{Shmalo}. The three pair products used below also occur
+in Kalai's Fourier analysis of voting~\cite{Kalai},
+\cite[Theorem~2.56]{OD}. Here the three inputs have a zero letter.
+
+\emph{Idea of the proof.}
+Write the change probability as the correlation of $f$ with the sign of
+the part that flips. Three copies of that part give an upper bound on a
+quadratic form in the sign. A common Gram matrix then turns the desired
+inequality into a sum of squares.
+
+\clearpage
+\section{Proof of Theorem~\ref{thm}}
+
+\emph{The flipped part.}
+Put $S=\st(f)$. In each coordinate the joint probability of $(x,y)$ is
+$(1+xy/2)/4$. Expanding the product of these factors gives
+\[
+ \E f(X)f(Y)
+ = 4^{-n}\sum_{x,y} f(x)f(y)\prod_i(1+x_i y_i/2)
+ = \sum_A 2^{-\abs A}\widehat f(A)^2=S .
+\]
+In particular $1-S=2\Pr[f(X)\ne f(Y)]$.
+
+Set $Z=(X-Y)/2$, so $Z_i=X_i$ on the flipped coordinates and zero
+elsewhere. Define $g(z)=\sgn_0(a\cdot z)$, where $\sgn_0(0)=0$.
+When $f(X)\ne f(Y)$ the point with the larger score has value $1$.
+The scores cannot coincide because $b$ is fixed. Hence
+\[
+ 1-f(X)f(Y)=(f(X)-f(Y))g(Z).
+\]
+Interchanging $X$ and $Y$ negates $Z$. By oddness of $g$,
+\begin{equation}\label{flip}
+                 1-S=2\E f(X)g(Z).
+\end{equation}
+This works at the original threshold, without a lift to one more bit.
+
+\emph{Three copies.}
+Draw $(U_i,V_i,T_i)$ independently over $i$. Take $(0,0,0)$ with
+probability $5/8$, and each of the six permutations of $(0,1,-1)$
+with probability $1/16$. Each of $U,V,T$ has the law of $Z$.
+For $u,v,t\in[-1,1]$,
+\[
+ 1+uv+vt+tu =
+ \frac{(1+u)(1+v)(1+t)+(1-u)(1-v)(1-t)}{2}\ge0 .
+\]
+Use $u=g(U)$, $v=g(V)$, $t=g(T)$. The left side is one when all
+coordinates of the triple are zero, an event of probability $(5/8)^n$.
+The three products have the same expectation. Consequently
+\begin{equation}\label{triangle}
+       Q:=\E g(U)g(-V)=-\E g(U)g(V)
+                 \le\frac{1-(5/8)^n}{3}.
+\end{equation}
+
+\emph{A common inner product.}
+It remains to compare the cross term in~\eqref{flip} with $S$ and $Q$.
+Use the inner product
+$\ip{h}{k}_w=h_0k_0+2h_1k_1+h_2k_2$ on $\R^3$. Assign the rows
+\[
+   A_x=(1/2,x/4,0)\quad (x=\pm1),\qquad
+   B_z=\begin{cases}
+     (3/4,0,-1/4),& z=0,\\
+     (1/8,z/8,1/8),& z=\pm1.
+   \end{cases}
+\]
+The joint distributions are the indicated blocks of a single Gram matrix,
+in the orders $1,-1$ and $0,1,-1$. In the last column $U_i=1$ and
+$-V_i=1$ occur together precisely at $(1,-1,0)$.
+\[
+\begin{array}{ccc}
+ (X_i,Y_i) & (X_i,Z_i) & (U_i,-V_i)\\[2pt]
+ (\ip{A_x}{A_y}_w)_{x,y} & (\ip{A_x}{B_z}_w)_{x,z} & (\ip{B_u}{B_z}_w)_{u,z}\\[4pt]
+ \dfrac18\begin{pmatrix}3&1\\1&3\end{pmatrix}&
+ \dfrac18\begin{pmatrix}3&1&0\\3&0&1\end{pmatrix}&
+ \dfrac1{16}\begin{pmatrix}10&1&1\\1&1&0\\1&0&1\end{pmatrix}
+\end{array}
+\]
+For $j\in\{0,1,2\}^n$ put $w(j)=\prod_i w_{j_i}$, where
+$(w_0,w_1,w_2)=(1,2,1)$, and set
+\[
+      F_j=\sum_x f(x)\prod_i A_{x_i,j_i},\qquad
+      H_j=\sum_z g(z)\prod_i B_{z_i,j_i}.
+\]
+In
+$\sum_j w(j)F_j H_j$, the coefficient of $f(x)g(z)$ is
+$\prod_i\ip{A_{x_i}}{B_{z_i}}_w$, the joint probability of $(X,Z)=(x,z)$.
+The other two columns give the two squares. Thus
+\begin{equation}\label{square}
+ 0\le\sum_j w(j)(F_j-H_j)^2
+      = S+Q-2\E f(X)g(Z)=2S+Q-1 .
+\end{equation}
+By~\eqref{triangle}, $2S\ge1-Q\ge 2/3+(5/8)^n/3$, proving~\eqref{bound}.
+\hfill$\square$
+
+\clearpage
+\noindent\emph{Why one half.}
+At flip probability $0<p\le1/2$ the correlation of the original two
+bits is $r=1-2p$. The flipped part satisfies $\E X_i Z_i=\E Z_i^2=p$.
+Thus its normalized correlation with the original bit is $\sqrt p$.
+The two correlations match when $r^2=p=(1-r)/2$, which for
+$r\ge0$ holds precisely at $r=1/2$. The match appears in the middle entries
+of the rows on page~2. After division by the first entry, they are
+$x/2$ and $z$, respectively, half the standardized variables $x$ and $2z$.
+
+\section{Formal verification}
+
+The accompanying Lean proof imports only mathlib. The file
+\texttt{Challenge.lean} writes the statements as finite sums, with
+\texttt{true} representing $1$.
+The main theorem in \texttt{FinalCheck.lean} is
+\texttt{verifiedBound} in the namespace \texttt{ThirdChallenge}.
+It proves~\eqref{bound} for both choices of $b$. The probability bound and
+$(2/\pi)\arcsin(1/2)=1/3$ are also formalized. The proof uses no previous estimate on halfspaces.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Step & Declaration in \texttt{Third} & File in \texttt{lean/Third}\\
+\midrule
+Product laws & \texttt{push}, \texttt{factor} & \texttt{Tensor}\\
+Walsh sum & \texttt{stability\_pair} & \texttt{Kernel}\\
+Flip identity \eqref{flip} & \texttt{flip\_identity} & \texttt{Proof}\\
+Three-copy bound \eqref{triangle} & \texttt{triangle} & \texttt{Triangle}\\
+Squared distance \eqref{square} & \texttt{residual\_eq} & \texttt{Tensor}\\
+Theorem~\ref{thm} & \texttt{affine\_bound} & \texttt{Proof}\\
+Probability of change & \texttt{change\_bound} & \texttt{Probability}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A clean build checked eight modules with Lean and mathlib
+\texttt{v4.37.0-rc2}. The only axioms reported were
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Two independent checkers accepted the same export of nine declarations
+and their dependencies. Nanoda reported 18,786 declarations and
+\texttt{con-leche} reported 17,522 in verified mode.
+The controls prove that two-bit parity has stability $1/4$ and check
+that Lean refuses the theorem when the target $1/3$ is changed to
+$0.334$. The latter is a type check.
+
+\emph{Provenance.}
+AI systems found the proof, wrote the Lean formalization and prepared
+this paper. Lean checked the formal proof. No person has checked the
+argument.
+% SEARCH
+\input{bib}
+\end{document}

@@ -1,0 +1,20 @@
+name = "NoiseHalf"
+version = "1.0.0"
+defaultTargets = ["FinalCheck", "Controls"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Third"
+
+[[lean_lib]]
+name = "FinalCheck"
+
+[[lean_lib]]
+name = "Controls"
